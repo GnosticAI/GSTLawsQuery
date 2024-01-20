@@ -4,18 +4,27 @@ from langchain.llms import OpenAI
 from langchain.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 
-DB_FAISS_PATH1 = 'db_faiss_GSTRulings1'
+DB_FAISS_PATH1 = 'db_faiss_GSTRulings2019'
+DB_FAISS_PATH2 = 'db_faiss_GSTRulings2'
 # the func takes query and key and returns the retrieved texts
 def generate_response(openai_api_key, query_text):
         embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
         #embeddings = OpenAIEmbeddings(openai_api_key=openai_api_key)
         dbFaiss1 = FAISS.load_local(DB_FAISS_PATH1, embeddings)
+        dbFaiss2 = FAISS.load_local(DB_FAISS_PATH2, embeddings)
         # Create retriever interface to retrieve top 4 results of vector search
-        retrieverFaiss1 = dbFaiss1.as_retriever(search_kwargs={"k": 4})
+        retrieverFaiss1 = dbFaiss1.as_retriever(search_kwargs={"k": 2})
+        retrieverFaiss2 = dbFaiss2.as_retriever(search_kwargs={"k": 2})
         print("Create QA chain")
-        qa = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
-        res =  qa(query_text)
-        answer, docs = res['result'], res['source_documents']
+        qa1 = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
+        qa2 = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff',
+                                          retriever=retrieverFaiss2, return_source_documents=True)
+
+        res1 =  qa1(query_text)
+        res2 = qa2(query_text)
+        answer1, docs1 = res1['result'], res1['source_documents']
+        answer2, docs2 = res2['result'], res2['source_documents']
+        answer, docs = answer1+answer2, docs1+docs2
         return  answer, docs
 
 # Page title
