@@ -5,7 +5,7 @@ from langchain.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 
 DB_FAISS_PATH1 = 'db_faiss_GSTRulings2019'
-DB_FAISS_PATH2 = 'db_faiss_GSTRulings2'
+DB_FAISS_PATH2 = 'db_faiss_GSTRulings2020'
 # the func takes query and key and returns the retrieved texts
 def generate_response(openai_api_key, query_text):
         embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
