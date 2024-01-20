@@ -9,9 +9,9 @@ DB_FAISS_PATH1 = 'db_faiss_GSTRulings1'
 def generate_response(openai_api_key, query_text):
         embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
         #embeddings = OpenAIEmbeddings(openai_api_key=openai_api_key)
-        dbFaiss = FAISS.load_local(DB_FAISS_PATH1, embeddings)
+        dbFaiss1 = FAISS.load_local(DB_FAISS_PATH1, embeddings)
         # Create retriever interface to retrieve top 4 results of vector search
-        retrieverFaiss1 = dbFaiss.as_retriever(search_kwargs={"k": 4})
+        retrieverFaiss1 = dbFaiss1.as_retriever(search_kwargs={"k": 4})
         print("Create QA chain")
         qa = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
         res =  qa(query_text)
