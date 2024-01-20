@@ -4,16 +4,16 @@ from langchain.llms import OpenAI
 from langchain.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 
-DB_FAISS_PATH = 'db_faiss_allGSTRulings'
+DB_FAISS_PATH1 = 'db_faiss_GSTRulings1'
 # the func takes query and key and returns the retrieved texts
 def generate_response(openai_api_key, query_text):
         embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
         #embeddings = OpenAIEmbeddings(openai_api_key=openai_api_key)
-        dbFaiss = FAISS.load_local(DB_FAISS_PATH, embeddings)
+        dbFaiss = FAISS.load_local(DB_FAISS_PATH1, embeddings)
         # Create retriever interface to retrieve top 4 results of vector search
-        retrieverFaiss = dbFaiss.as_retriever(search_kwargs={"k": 4})
+        retrieverFaiss1 = dbFaiss.as_retriever(search_kwargs={"k": 4})
         print("Create QA chain")
-        qa = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff', retriever=retrieverFaiss, return_source_documents=True)
+        qa = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
         res =  qa(query_text)
         answer, docs = res['result'], res['source_documents']
         return  answer, docs
