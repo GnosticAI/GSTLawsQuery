@@ -57,12 +57,12 @@ def generate_response(openai_api_key, query_text):
         return answer, docs
 
 # Page title
-st.set_page_config(page_title='🔗 Query Latest Ruling in Customs, Central Excise, Service Tax and GST:')
+st.set_page_config(page_title='🔗 Gnostic AI Presents')
 st.title('🔗 GST Law Chat')
-st.info("Case Laws between 2019 to 2023")
+st.info("with citations from rulings and instructions between 2019 to 2023")
 # Query text
 query_text = st.text_input('Enter your query:', placeholder = 'Please enter brief facts of the matter:')
-st.info("Developed by Suvir Misra")
+st.info("Developed by Suvir Misra, IRS(IT)")
 # Form input and query
 # an array of response single
 result = []
@@ -75,7 +75,7 @@ with st.form('myform', clear_on_submit=True):
             print("now generating response")
             response = generate_response(openai_api_key, query_text)
             result = response
-            del openai_api_key
+            #del openai_api_key
 
 if len(result):
     st.info(result[0])
