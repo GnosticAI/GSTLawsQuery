@@ -1,6 +1,7 @@
-streamlit~=1.28.0
-langchain~=0.0.329
+streamlit
+langchain
 faiss-gpu
 langchain-community
 sentence-transformers
 openai
+cohere
