@@ -74,7 +74,7 @@ with st.form('myform', clear_on_submit=True):
 
     submitted = st.form_submit_button('Submit', disabled=not(query_text))
     if submitted:
-        with st.spinner('Calculating..Free Chat is limited to one query per minute... there could be more users now..'):
+        with st.spinner('Calculating..Free GST Chat is limited to one query per minute... there could be more users now..'):
             print("now generating response")
             response = generate_response(query_text)
             result = response
