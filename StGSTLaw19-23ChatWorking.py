@@ -1,7 +1,7 @@
 import streamlit as st
 from langchain.chains import RetrievalQA
-from langchain.llms import OpenAI
-from langchain.vectorstores import FAISS
+from langchain_community.llms import OpenAI, Cohere
+from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 
 DB_FAISS_PATH1 = 'db_faiss_GSTRulings2019'
@@ -11,7 +11,10 @@ DB_FAISS_PATH4 = 'db_faiss_GSTRulings2022'
 DB_FAISS_PATH5 = 'db_faiss_GSTRulings2023'
 DB_FAISS_PATH6 = 'db_faiss_general'
 # the func takes query and key and returns the retrieved texts
-def generate_response(openai_api_key, query_text):
+COHERE_API_KEY = 'DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH'
+# the func takes query and key and returns the retrieved texts
+llm = Cohere(model="command-nightly", cohere_api_key="DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH")
+def generate_response(query_text):
         embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
         #embeddings = OpenAIEmbeddings(openai_api_key=openai_api_key)
         dbFaiss1 = FAISS.load_local(DB_FAISS_PATH1, embeddings)
@@ -29,17 +32,17 @@ def generate_response(openai_api_key, query_text):
         retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 2})
 
         print("Create QA chain")
-        qa1 = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
-        qa2 = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff',
+        qa1 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
+        qa2 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
                                           retriever=retrieverFaiss2, return_source_documents=True)
-        qa3 = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff',
+        qa3 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
                                           retriever=retrieverFaiss3, return_source_documents=True)
-        qa4 = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff',
+        qa4 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
                                           retriever=retrieverFaiss4, return_source_documents=True)
 
-        qa5 = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff',
+        qa5 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
                                           retriever=retrieverFaiss5, return_source_documents=True)
-        qa6 = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff',
+        qa6 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
                                           retriever=retrieverFaiss6, return_source_documents=True)
         res1 = qa1(query_text)
         res2 = qa2(query_text)
@@ -68,14 +71,14 @@ st.info("Developed by Suvir Misra, IRS(IT)")
 result = []
 
 with st.form('myform', clear_on_submit=True):
-    openai_api_key = st.text_input('OpenAI API Key', type='password', disabled=not (query_text))
+
     submitted = st.form_submit_button('Submit', disabled=not(query_text))
-    if submitted and openai_api_key.startswith('sk-'):
+    if submitted:
         with st.spinner('Calculating...'):
             print("now generating response")
-            response = generate_response(openai_api_key, query_text)
+            response = generate_response(query_text)
             result = response
-            #del openai_api_key
+
 
 if len(result):
     st.info(result[0])
