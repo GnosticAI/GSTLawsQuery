@@ -61,7 +61,7 @@ st.set_page_config(page_title='🔗 Gnostic AI Presents')
 st.title('🔗 GST Law Chat')
 st.info("with citations from rulings and instructions between 2019 to 2023")
 # Query text
-query_text = st.text_area('Enter your query:', placeholder = 'Please enter brief facts of the matter:')
+query_text = " Instead of saying 'I dont know', say 'This is my opinion." + st.text_area('Enter your query:', placeholder = 'Please enter brief facts of the matter:')
 st.info("Developed by Suvir Misra, IRS(IT)")
 # Form input and query
 # an array of response single
