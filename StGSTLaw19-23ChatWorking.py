@@ -21,7 +21,7 @@ def generate_response(query_text):
         dbFaiss2 = FAISS.load_local(DB_FAISS_PATH2, embeddings)
         dbFaiss3 = FAISS.load_local(DB_FAISS_PATH3, embeddings)
         dbFaiss4 = FAISS.load_local(DB_FAISS_PATH4, embeddings)
-        dbFaiss5 = FAISS.load_local(DB_FAISS_PATH5, embeddings)
+        dbFaiss5 = FAISS.load_local(DB_FAISS_PATH6, embeddings)
         #dbFaiss6 = FAISS.load_local(DB_FAISS_PATH6, embeddings)
         # Create retriever interface to retrieve top 4 results of vector search
         retrieverFaiss1 = dbFaiss1.as_retriever(search_kwargs={"k": 2})
