@@ -64,7 +64,7 @@ st.set_page_config(page_title='🔗 Gnostic AI Presents')
 st.title('🔗 GST Law Chat')
 st.info("with citations from rulings and instructions between 2019 to 2023")
 # Query text
-query_text = "Do not repeat the question or the issue. Do not repeat the answer also. Keep the answer brief. Instead of saying 'I don't know', say 'These are my opinions as per the citations below." + st.text_area('Enter your query:', placeholder = 'Please enter brief facts of the matter:')
+query_text = "Do not repeat the query or the issue. Answer logically, step by step and briefly. Instead of saying 'I don't know', say 'These are my opinions as per the citations below." + st.text_area('Enter your query:', placeholder = 'Please enter brief facts of the matter:')
 st.info("Developed by Suvir Misra, IRS(IT)")
 # Form input and query
 # an array of response single
