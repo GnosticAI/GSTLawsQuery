@@ -1,6 +1,6 @@
 import streamlit as st
 from langchain.chains import RetrievalQA
-from langchain_community.llms import OpenAI, Cohere
+from langchain_community.llms import Cohere
 from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 
@@ -25,11 +25,11 @@ def generate_response(query_text):
         dbFaiss6 = FAISS.load_local(DB_FAISS_PATH6, embeddings)
         # Create retriever interface to retrieve top 4 results of vector search
         #retrieverFaiss1 = dbFaiss1.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss2 = dbFaiss2.as_retriever(search_kwargs={"k": 1})
-        retrieverFaiss3 = dbFaiss3.as_retriever(search_kwargs={"k": 1})
-        retrieverFaiss4 = dbFaiss4.as_retriever(search_kwargs={"k": 1})
-        retrieverFaiss5 = dbFaiss5.as_retriever(search_kwargs={"k": 1})
-        retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 1})
+        retrieverFaiss2 = dbFaiss2.as_retriever(search_kwargs={"k": 2})
+        retrieverFaiss3 = dbFaiss3.as_retriever(search_kwargs={"k": 2})
+        retrieverFaiss4 = dbFaiss4.as_retriever(search_kwargs={"k": 2})
+        retrieverFaiss5 = dbFaiss5.as_retriever(search_kwargs={"k": 2})
+        retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 2})
 
         print("Create QA chain")
         #qa1 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
@@ -50,6 +50,8 @@ def generate_response(query_text):
         res4 = qa4(query_text)
         res5 = qa5(query_text)
         res6 = qa6(query_text)
+
+
         #answer1, docs1 = res1['result'], res1['source_documents']
         answer2, docs2 = res2['result'], res2['source_documents']
         answer3, docs3 = res3['result'], res3['source_documents']
@@ -57,6 +59,7 @@ def generate_response(query_text):
         answer5, docs5 = res5['result'], res5['source_documents']
         answer6, docs6 = res6['result'], res6['source_documents']
         answer, docs = answer2+answer3+answer4+answer5+answer6, docs2+docs3+docs4+docs5+docs6
+
         return answer, docs
 
 # Page title
