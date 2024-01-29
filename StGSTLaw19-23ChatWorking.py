@@ -25,11 +25,11 @@ def generate_response(query_text):
         dbFaiss6 = FAISS.load_local(DB_FAISS_PATH6, embeddings)
         # Create retriever interface to retrieve top 4 results of vector search
         #retrieverFaiss1 = dbFaiss1.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss2 = dbFaiss2.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss3 = dbFaiss3.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss4 = dbFaiss4.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss5 = dbFaiss5.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 2})
+        retrieverFaiss2 = dbFaiss2.as_retriever(search_kwargs={"k": 1})
+        retrieverFaiss3 = dbFaiss3.as_retriever(search_kwargs={"k": 1})
+        retrieverFaiss4 = dbFaiss4.as_retriever(search_kwargs={"k": 1})
+        retrieverFaiss5 = dbFaiss5.as_retriever(search_kwargs={"k": 1})
+        retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 1})
 
         print("Create QA chain")
         #qa1 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
