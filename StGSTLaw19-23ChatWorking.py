@@ -31,7 +31,7 @@ def generate_response(query_text):
         retrieverFaiss3 = dbFaiss3.as_retriever(search_kwargs={"k": 2})
         retrieverFaiss4 = dbFaiss4.as_retriever(search_kwargs={"k": 2})
         retrieverFaiss5 = dbFaiss5.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 2})
+        retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 1})
         retrieverFaiss7 = dbFaiss7.as_retriever(search_kwargs={"k": 3})
         print("Create QA chain")
         #qa1 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
