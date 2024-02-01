@@ -23,7 +23,7 @@ def generate_response(query_text):
         dbFaiss3 = FAISS.load_local(DB_FAISS_PATH3, embeddings)
         dbFaiss4 = FAISS.load_local(DB_FAISS_PATH4, embeddings)
         dbFaiss5 = FAISS.load_local(DB_FAISS_PATH5, embeddings)
-        dbFaiss6 = FAISS.load_local(DB_FAISS_PATH6, embeddings)
+        #dbFaiss6 = FAISS.load_local(DB_FAISS_PATH6, embeddings)
         dbFaiss7 = FAISS.load_local(DB_FAISS_PATH7, embeddings)
         # Create retriever interface to retrieve top 4 results of vector search
         #retrieverFaiss1 = dbFaiss1.as_retriever(search_kwargs={"k": 2})
@@ -31,8 +31,8 @@ def generate_response(query_text):
         retrieverFaiss3 = dbFaiss3.as_retriever(search_kwargs={"k": 2})
         retrieverFaiss4 = dbFaiss4.as_retriever(search_kwargs={"k": 2})
         retrieverFaiss5 = dbFaiss5.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 1})
-        retrieverFaiss7 = dbFaiss7.as_retriever(search_kwargs={"k": 3})
+        #retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 1})
+        retrieverFaiss7 = dbFaiss7.as_retriever(search_kwargs={"k": 4})
         print("Create QA chain")
         #qa1 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
         #qa2 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
@@ -44,8 +44,8 @@ def generate_response(query_text):
 
         qa5 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
                                           retriever=retrieverFaiss5, return_source_documents=True)
-        qa6 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
-                                          retriever=retrieverFaiss6, return_source_documents=True)
+        #qa6 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
+                                          #retriever=retrieverFaiss6, return_source_documents=True)
         qa7 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
                                           retriever=retrieverFaiss7, return_source_documents=True)
 
@@ -54,17 +54,17 @@ def generate_response(query_text):
         res3 = qa3(query_text)
         res4 = qa4(query_text)
         res5 = qa5(query_text)
-        res6 = qa6(query_text)
+        #res6 = qa6(query_text)
         res7 = qa7(query_text)
 
         #answer1, docs1 = res1['result'], res1['source_documents']
         #answer2, docs2 = res2['result'], res2['source_documents']
-        answer3, docs3 = "Response 1: " + res3['result'] + "\n", res3['source_documents']
-        answer4, docs4 = "\n" + "Response 2: " + res4['result'] + "\n", res4['source_documents']
-        answer5, docs5 = "\n" + "Response 3: " + res5['result'] + "\n", res5['source_documents']
-        answer6, docs6 = "\n" + "Response 4: " + res6['result'] + "\n", res6['source_documents']
-        answer7, docs7 = "\n" + "Response 5: " + res7['result'] + "\n", res7['source_documents']
-        answer, docs = answer3 + answer4 + answer5 + answer6 + answer7, docs3 + docs4 + docs5 + docs6 + docs7
+        answer3, docs3 = "\n" + "Response 2: " + res3['result'] + "\n", res3['source_documents']
+        answer4, docs4 = "\n" + "Response 3: " + res4['result'] + "\n", res4['source_documents']
+        answer5, docs5 = "\n" + "Response 4: " + res5['result'] + "\n", res5['source_documents']
+        #answer6, docs6 = "\n" + "Response 4: " + res6['result'] + "\n", res6['source_documents']
+        answer7, docs7 = "Response 1: " + res7['result'] + "\n", res7['source_documents']
+        answer, docs = answer7 + answer3 + answer4 + answer5 ,  docs7 + docs3 + docs4 + docs5
 
         return answer, docs
 
