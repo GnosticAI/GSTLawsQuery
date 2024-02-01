@@ -10,6 +10,7 @@ DB_FAISS_PATH3 = 'db_faiss_GSTRulings2021'
 DB_FAISS_PATH4 = 'db_faiss_GSTRulings2022'
 DB_FAISS_PATH5 = 'db_faiss_GSTRulings2023'
 DB_FAISS_PATH6 = 'db_faiss_general'
+DB_FAISS_PATH7 = 'db_faiss_GSTBook'
 # the func takes query and key and returns the retrieved texts
 COHERE_API_KEY = 'DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH'
 # the func takes query and key and returns the retrieved texts
@@ -18,23 +19,24 @@ def generate_response(query_text):
         embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
         #embeddings = OpenAIEmbeddings(openai_api_key=openai_api_key)
         #dbFaiss1 = FAISS.load_local(DB_FAISS_PATH1, embeddings)
-        dbFaiss2 = FAISS.load_local(DB_FAISS_PATH2, embeddings)
+        #dbFaiss2 = FAISS.load_local(DB_FAISS_PATH2, embeddings)
         dbFaiss3 = FAISS.load_local(DB_FAISS_PATH3, embeddings)
         dbFaiss4 = FAISS.load_local(DB_FAISS_PATH4, embeddings)
         dbFaiss5 = FAISS.load_local(DB_FAISS_PATH5, embeddings)
         dbFaiss6 = FAISS.load_local(DB_FAISS_PATH6, embeddings)
+        dbFaiss7 = FAISS.load_local(DB_FAISS_PATH7, embeddings)
         # Create retriever interface to retrieve top 4 results of vector search
         #retrieverFaiss1 = dbFaiss1.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss2 = dbFaiss2.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss3 = dbFaiss3.as_retriever(search_kwargs={"k": 2})
-        retrieverFaiss4 = dbFaiss4.as_retriever(search_kwargs={"k": 2})
+        #retrieverFaiss2 = dbFaiss2.as_retriever(search_kwargs={"k": 2})
+        retrieverFaiss3 = dbFaiss3.as_retriever(search_kwargs={"k": 1})
+        retrieverFaiss4 = dbFaiss4.as_retriever(search_kwargs={"k": 1})
         retrieverFaiss5 = dbFaiss5.as_retriever(search_kwargs={"k": 2})
         retrieverFaiss6 = dbFaiss6.as_retriever(search_kwargs={"k": 2})
-
+        retrieverFaiss7 = dbFaiss7.as_retriever(search_kwargs={"k": 2})
         print("Create QA chain")
         #qa1 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff', retriever=retrieverFaiss1, return_source_documents=True)
-        qa2 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
-                                          retriever=retrieverFaiss2, return_source_documents=True)
+        #qa2 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
+                                          #retriever=retrieverFaiss2, return_source_documents=True)
         qa3 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
                                           retriever=retrieverFaiss3, return_source_documents=True)
         qa4 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
@@ -44,21 +46,25 @@ def generate_response(query_text):
                                           retriever=retrieverFaiss5, return_source_documents=True)
         qa6 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
                                           retriever=retrieverFaiss6, return_source_documents=True)
+        qa7 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
+                                          retriever=retrieverFaiss7, return_source_documents=True)
+
         #res1 = qa1(query_text)
-        res2 = qa2(query_text)
+        #res2 = qa2(query_text)
         res3 = qa3(query_text)
         res4 = qa4(query_text)
         res5 = qa5(query_text)
         res6 = qa6(query_text)
-
+        res7 = qa7(query_text)
 
         #answer1, docs1 = res1['result'], res1['source_documents']
-        answer2, docs2 = res2['result'], res2['source_documents']
+        #answer2, docs2 = res2['result'], res2['source_documents']
         answer3, docs3 = res3['result'], res3['source_documents']
         answer4, docs4 = res4['result'], res4['source_documents']
         answer5, docs5 = res5['result'], res5['source_documents']
         answer6, docs6 = res6['result'], res6['source_documents']
-        answer, docs = answer2+answer3+answer4+answer5+answer6, docs2+docs3+docs4+docs5+docs6
+        answer7, docs7 = res7['result'], res7['source_documents']
+        answer, docs = answer3 + answer4 + answer5 + answer6 + answer7, docs3 + docs4 + docs5 + docs6 + docs7
 
         return answer, docs
 
