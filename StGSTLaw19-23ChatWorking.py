@@ -12,7 +12,8 @@ DB_FAISS_PATH5 = 'db_faiss_GSTRulings2023'
 DB_FAISS_PATH6 = 'db_faiss_general'
 DB_FAISS_PATH7 = 'db_faiss_GSTBook'
 # the func takes query and key and returns the retrieved texts
-COHERE_API_KEY = 'DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH'
+COHERE_API_KEY = 'dua8RQ4aersbPCQN0MmTuulEp2FB0dXqQTLeQJZR' #'DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH'
+
 # the func takes query and key and returns the retrieved texts
 llm = Cohere(model="command-nightly", cohere_api_key="DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH")
 def generate_response(query_text):
