@@ -59,11 +59,11 @@ def generate_response(query_text):
 
         #answer1, docs1 = res1['result'], res1['source_documents']
         #answer2, docs2 = res2['result'], res2['source_documents']
-        answer3, docs3 = "\n" + "Response 2: " + res3['result'] + "\n", res3['source_documents']
-        answer4, docs4 = "\n" + "Response 3: " + res4['result'] + "\n", res4['source_documents']
-        answer5, docs5 = "\n" + "Response 4: " + res5['result'] + "\n", res5['source_documents']
-        #answer6, docs6 = "\n" + "Response 4: " + res6['result'] + "\n", res6['source_documents']
-        answer7, docs7 = "Response 1: " + res7['result'] + "\n", res7['source_documents']
+        answer3, docs3 = "\n" + "Opinion 2: " + res3['result'] + "\n", res3['source_documents']
+        answer4, docs4 = "\n" + "Opinion 3: " + res4['result'] + "\n", res4['source_documents']
+        answer5, docs5 = "\n" + "Opinion 4: " + res5['result'] + "\n", res5['source_documents']
+        #answer6, docs6 = "\n" + "Opinion 4: " + res6['result'] + "\n", res6['source_documents']
+        answer7, docs7 = "Opinion 1: " + res7['result'] + "\n", res7['source_documents']
         answer, docs = answer7 + answer3 + answer4 + answer5 ,  docs7 + docs3 + docs4 + docs5
 
         return answer, docs
@@ -73,7 +73,8 @@ st.set_page_config(page_title='🔗 Gnostic AI Presents')
 st.title('🔗 GST Law Chat')
 st.info("AI powered legal solutions with citations, rulings and instructions till 2023")
 # Query text
-query_text = "Do not repeat the query or the issue. Answer logically, step by step and briefly. Instead of saying 'I don't know', say 'These are my opinions as per the citations below." + st.text_area('Enter your query:', placeholder = 'Please enter brief facts of the matter:')
+query_text = "Imagine you are a senior tax attorney specializing in GST law.You are capable of formulating a well-structured argument that addresses the core aspects of the issue in context. " \
+             "Give your opinion logically and step by step. Instead of saying 'I don't know', say 'These are my opinions as per the citations below." + st.text_area('Enter your query:', placeholder='Please enter brief facts of the matter:')
 st.info("Developed by Suvir Misra, IRS(IT)")
 # Form input and query
 # an array of response single
