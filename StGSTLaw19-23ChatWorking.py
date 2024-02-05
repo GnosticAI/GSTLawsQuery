@@ -3,6 +3,7 @@ from langchain.chains import RetrievalQA
 from langchain_community.llms import Cohere
 from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_openai.chat_models import ChatOpenAI
 
 DB_FAISS_PATH1 = 'db_faiss_GSTRulings2019'
 DB_FAISS_PATH2 = 'db_faiss_GSTRulings2020'
@@ -13,9 +14,11 @@ DB_FAISS_PATH6 = 'db_faiss_general'
 DB_FAISS_PATH7 = 'db_faiss_GSTBook'
 # the func takes query and key and returns the retrieved texts
 COHERE_API_KEY = 'dua8RQ4aersbPCQN0MmTuulEp2FB0dXqQTLeQJZR' #'DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH'
-
+OPENAI_API_KEY = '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'
 # the func takes query and key and returns the retrieved texts
-llm = Cohere(model="command-nightly", cohere_api_key="DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH")
+#llm = Cohere(model="command-nightly", cohere_api_key="DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH")
+llm = ChatOpenAI(model_name="gpt-3.5-turbo", openai_api_key=OPENAI_API_KEY)
+
 def generate_response(query_text):
         embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
         #embeddings = OpenAIEmbeddings(openai_api_key=openai_api_key)
