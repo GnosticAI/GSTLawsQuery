@@ -116,7 +116,7 @@ result = []
 with st.form('myform', clear_on_submit=True):
     # Create a button with two options
 
-    select_box = st.selectbox("Select an option", ["Single Opinion", "Multiple Opinions"])
+    select_box = st.selectbox("Select an option", ["Multiple Opinions"])
 
     submitted = st.form_submit_button('Submit', disabled=not query_text)
     # Handle form submission
