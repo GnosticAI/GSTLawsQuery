@@ -114,13 +114,27 @@ st.info("Developed by Suvir Misra, IRS(IT)")
 result = []
 
 with st.form('myform', clear_on_submit=True):
+    # Create a button with two options
 
-    submitted = st.form_submit_button('Submit', disabled=not(query_text))
+    select_box = st.selectbox("Select an option", ["Single Opinion", "Multiple Opinions"])
+
+    submitted = st.form_submit_button('Submit', disabled=not query_text)
+    # Handle form submission
     if submitted:
-        with st.spinner('Calculating..Free GST Chat is limited to one query per minute... there could be more users now..'):
-            print("now generating response")
-            response = generate_response(query_text)
-            result = response
+
+        if select_box == "Single Opinion":
+            with st.spinner(
+                    'Calculating..Free GST Chat is limited to one query per minute... there could be more users now..'):
+                print("now generating response")
+                response = generate_response1(query_text)
+                result = response
+        elif select_box == "Multiple Opinions":
+            with st.spinner(
+                    'Calculating..Free GST Chat is limited to one query per minute... there could be more users now..'):
+                print("now generating response")
+                response = generate_response(query_text)
+                result = response
+
 
 
 if len(result):
