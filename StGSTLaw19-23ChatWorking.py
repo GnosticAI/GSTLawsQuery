@@ -71,14 +71,43 @@ def generate_response(query_text):
         answer, docs = answer7 + answer3 + answer4 + answer5 ,  docs7 + docs3 + docs4 + docs5
 
         return answer, docs
+def generate_response1(query_text):
+    embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+
+    dbFaiss1 = FAISS.load_local(DB_FAISS_PATH1, embeddings)
+    dbFaiss2 = FAISS.load_local(DB_FAISS_PATH2, embeddings)
+    dbFaiss3 = FAISS.load_local(DB_FAISS_PATH3, embeddings)
+    dbFaiss4 = FAISS.load_local(DB_FAISS_PATH4, embeddings)
+    dbFaiss5 = FAISS.load_local(DB_FAISS_PATH5, embeddings)
+    dbFaiss6 = FAISS.load_local(DB_FAISS_PATH6, embeddings)
+    dbFaiss7 = FAISS.load_local(DB_FAISS_PATH7, embeddings)
+
+    # Merge the indexes (optional)
+    dbFaiss1.merge_from(dbFaiss2)
+    dbFaiss1.merge_from(dbFaiss3)
+    dbFaiss1.merge_from(dbFaiss4)
+    dbFaiss1.merge_from(dbFaiss5)
+    dbFaiss1.merge_from(dbFaiss6)
+    dbFaiss1.merge_from(dbFaiss7)
+
+    # Create retriever interface to retrieve top 4 results of vector search
+    retrieverFaiss1 = dbFaiss1.as_retriever(search_kwargs={"k": 8})
+
+    print("Creating QA chain")
+    qa1 = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff',
+                                      retriever=retrieverFaiss1, return_source_documents=True)
+    res1 = qa1(query_text)
+    answer, docs = res1['result'], res1['source_documents']
+    return answer, docs
+
 
 # Page title
 st.set_page_config(page_title='🔗 Gnostic AI Presents')
 st.title('🔗 GST Law Chat')
 st.info("AI powered legal solutions with citations, rulings and instructions till 2023")
 # Query text
-query_text = "Imagine you are a senior tax attorney specializing in GST law.You are capable of formulating a well-structured argument that addresses the core aspects of the issue in context. " \
-             "Give your opinion logically and step by step. Instead of saying 'I don't know', say 'These are my opinions as per the citations below." + st.text_area('Enter your query:', placeholder='Please enter brief facts of the matter:')
+query_text = "Imagine you are a senior tax attorney specializing in GST law who gives opinions and consultancy to citizens. You are capable of formulating a well-structured argument that addresses the core aspects of the issue in context. " \
+             "Give your opinion logically and step by step. Instead of saying 'I don't know', say 'These are my opinions as per the citations below." + st.text_area('Enter your query:', placeholder='Please enter brief facts of the matter:', height=200, max_chars=800)
 st.info("Developed by Suvir Misra, IRS(IT)")
 # Form input and query
 # an array of response single
