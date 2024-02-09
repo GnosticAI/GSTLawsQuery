@@ -1,6 +1,6 @@
 streamlit
 langchain
-faiss-gpu
+faiss-cpu
 langchain-community
 sentence-transformers
 openai
