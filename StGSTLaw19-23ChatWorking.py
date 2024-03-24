@@ -1,9 +1,12 @@
 import streamlit as st
+import os
 from langchain.chains import RetrievalQA
 from langchain_community.llms import Cohere
 from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_openai.chat_models import ChatOpenAI
+
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 DB_FAISS_PATH1 = 'db_faiss_GSTRulings2019'
 DB_FAISS_PATH2 = 'db_faiss_GSTRulings2020'
